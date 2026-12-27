@@ -1,0 +1,23 @@
+# A shop cuts parts out of thick, hard steel. Small orders come every day. Cut today, or wait for a fuller sheet?
+length: 3000         # millimetres, a new sheet
+height: 1500
+gap: 10              # millimetres of steel between two parts
+orders: 1.1          # new orders a day for this one thickness
+pieces: [1, 6]       # pieces in an order
+long: [250, 900]     # millimetres, long side of a piece
+short: [150, 600]    # millimetres, short side
+due: [2, 8]          # days until the customer needs it
+steel: 12000         # rupees for one square metre (10 mm thick, about 78 kg)
+scrap: 0.2           # share of the steel price that scrap brings back
+late: 1500           # rupees for each day that an order is late
+setup: 600           # rupees to load and set up one sheet
+smallest: 400        # millimetres, a shorter leftover goes to scrap
+shelf: 4             # leftovers that the shop has room for
+full: 0.8            # a sheet is called full from here
+plans:
+  daily: {name: Cut every day, wait: none, keep: false}
+  full: {name: Wait for a full sheet, wait: full, keep: false}
+  due: {name: Wait until the last safe day, wait: due, keep: false}
+  keep: {name: Cut every day and keep leftovers, wait: none, keep: true}
+  both: {name: "Wait, and keep leftovers", wait: due, keep: true}
+days: 8000
